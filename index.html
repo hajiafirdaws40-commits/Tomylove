@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Love Story 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #ff2d55;
+    --deep: #1a0010;
+    --gold: #ffd700;
+    --blush: #ffb3c6;
+    --dark: #0d0008;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+min-height: 100vh;
+background: var(–dark);
+font-family: ‘Crimson Text’, serif;
+overflow-x: hidden;
+cursor: none;
+}
+
+#cursor {
+width: 18px; height: 18px;
+border: 2px solid var(–rose);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.15s ease;
+transform: translate(-50%, -50%);
+}
+#cursor-dot {
+width: 4px; height: 4px;
+background: var(–gold);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+}
+
+#stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star {
+position: absolute;
+background: white;
+border-radius: 50%;
+animation: twinkle var(–dur) ease-in-out infinite;
+opacity: 0;
+}
+@keyframes twinkle {
+0%, 100% { opacity: 0; }
+50% { opacity: var(–op); }
+}
+
+.petal {
+position: fixed;
+pointer-events: none;
+z-index: 1;
+animation: petalFall linear infinite;
+opacity: 0.6;
+}
+@keyframes petalFall {
+0% { transform: translateY(-50px) rotate(0deg); opacity: 0.6; }
+100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+#app {
+position: relative;
+z-index: 10;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.card {
+background: linear-gradient(145deg, rgba(255,45,85,0.08), rgba(26,0,16,0.95));
+border: 1px solid rgba(255,45,85,0.3);
+border-radius: 24px;
+padding: 48px 40px;
+width: 100%;
+max-width: 480px;
+text-align: center;
+box-shadow: 0 0 60px rgba(255,45,85,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+position: relative;
+overflow: hidden;
+}
+
+#progressBar {
+position: absolute;
+top: 0; left: 0;
+height: 3px;
+background: linear-gradient(90deg, var(–rose), var(–gold));
+border-radius: 24px 24px 0 0;
+transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+box-shadow: 0 0 10px var(–rose);
+}
+
+.step-counter {
+font-size: 0.8rem;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: rgba(255,179,198,0.5);
+margin-bottom: 24px;
+}
+
+.heart-icon {
+font-size: 2.8rem;
+display: block;
+margin-bottom: 16px;
+animation: heartbeat 1.5s ease-in-out infinite;
+filter: drop-shadow(0 0 12px rgba(255,45,85,0.8));
+}
+@keyframes heartbeat {
+0%, 100% { transform: scale(1); }
+14% { transform: scale(1.15); }
+28% { transform: scale(1); }
+42% { transform: scale(1.1); }
+70% { transform: scale(1); }
+}
+
+#question {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.65rem;
+font-style: italic;
+color: white;
+line-height: 1.4;
+margin-bottom: 32px;
+min-height: 70px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: opacity 0.4s, transform 0.4s;
+}
+#question.fade-out { opacity: 0; transform: translateY(-10px); }
+
+.btn-row {
+display: flex;
+gap: 12px;
+justify-content: center;
+flex-wrap: wrap;
+margin-bottom: 20px;
+}
+
+.btn {
+padding: 12px 28px;
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+border: none;
+border-radius: 50px;
+cursor: none;
+transition: transform 0.2s, box-shadow 0.2s;
+letter-spacing: 0.5px;
+}
+.btn:hover { transform: scale(1.07); }
+.btn:active { transform: scale(0.97); }
+.btn-yes { background: linear-gradient(135deg, #ff2d55, #c0005a); color: white; box-shadow: 0 4px 20px rgba(255,45,85,0.4); }
+.btn-maybe { background: linear-gradient(135deg, #ff9500, #e65c00); color: white; }
+.btn-no { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); position: fixed !important; }
+
+.text-section { display: none; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.text-section.active { display: flex; }
+
+.fancy-input {
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,45,85,0.3);
+border-radius: 12px;
+padding: 12px 16px;
+color: white;
+font-family: ‘Crimson Text’, serif;
+font-size: 1.1rem;
+outline: none;
+transition: border-color 0.3s;
+resize: none;
+min-height: 70px;
+}
+.fancy-input:focus { border-color: var(–rose); box-shadow: 0 0 0 3px rgba(255,45,85,0.15); }
+.fancy-input::placeholder { color: rgba(255,179,198,0.4); }
+
+.send-btn {
+background: linear-gradient(135deg, var(–rose), #c0005a);
+color: white; border: none; border-radius: 12px;
+padding: 10px; font-family: ‘Playfair Display’, serif;
+font-size: 1rem; cursor: none;
+transition: transform 0.2s; box-shadow: 0 4px 15px rgba(255,45,85,0.3);
+}
+.send-btn:hover { transform: scale(1.03); }
+
+#response { min-height: 36px; font-family: ‘Playfair Display’, serif; font-size: 1.1rem; color: var(–blush); font-style: italic; }
+
+#answerLog { margin-top: 20px; max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.log-item {
+background: rgba(255,45,85,0.07);
+border-left: 2px solid rgba(255,45,85,0.4);
+border-radius: 0 8px 8px 0;
+padding: 6px 12px; font-size: 0.85rem;
+color: rgba(255,179,198,0.8); text-align: left;
+animation: slideInLog 0.3s ease;
+}
+@keyframes slideInLog {
+from { opacity: 0; transform: translateX(-10px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+#finalScreen { display: none; flex-direction: column; align-items: center; gap: 16px; }
+#finalScreen.show { display: flex; }
+
+.final-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem; color: var(–gold); font-style: italic;
+animation: glowPulse 2s ease-in-out infinite;
+}
+@keyframes glowPulse {
+0%,100% { text-shadow: 0 0 20px rgba(255,215,0,0.4); }
+50% { text-shadow: 0 0 40px rgba(255,215,0,0.8); }
+}
+
+.final-subtitle { color: rgba(255,179,198,0.8); font-size: 1.1rem; font-style: italic; line-height: 1.6; }
+
+.summary-box {
+background: rgba(255,45,85,0.07);
+border: 1px solid rgba(255,45,85,0.2);
+border-radius: 16px; padding: 20px; width: 100%; text-align: left;
+}
+.summary-title {
+font-family: ‘Playfair Display’, serif; color: var(–gold);
+font-size: 1rem; margin-bottom: 12px; text-align: center;
+letter-spacing: 2px; text-transform: uppercase;
+}
+.summary-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,45,85,0.1); }
+.summary-item:last-child { border-bottom: none; margin-bottom: 0; }
+.summary-q { font-size: 0.75rem; color: rgba(255,179,198,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.summary-a { font-family: ‘Playfair Display’, serif; font-style: italic; color: white; font-size: 0.95rem; }
+
+.sending-msg { font-size: 0.85rem; color: rgba(255,179,198,0.5); font-style: italic; }
+
+.burst-heart { position: fixed; pointer-events: none; z-index: 9998; animation: burstFloat var(–dur) ease-out forwards; }
+@keyframes burstFloat {
+0% { transform: translate(0,0) rotate(0deg) scale(0); opacity: 1; }
+100% { transform: translate(var(–tx), var(–ty)) rotate(var(–rot)) scale(1); opacity: 0; }
+}
+
+.ripple { position: fixed; border-radius: 50%; border: 2px solid var(–rose); pointer-events: none; z-index: 9997; animation: rippleOut 0.6s ease-out forwards; }
+@keyframes rippleOut {
+from { width: 0; height: 0; opacity: 0.8; transform: translate(-50%,-50%); }
+to { width: 80px; height: 80px; opacity: 0; transform: translate(-50%,-50%); }
+}
+</style>
+
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<div id="stars"></div>
+
+<div id="app">
+  <div class="card">
+    <div id="progressBar" style="width:0%"></div>
+
+```
+<div id="mainSection">
+  <span class="step-counter" id="stepCounter">Question 1 of 8</span>
+  <span class="heart-icon">💖</span>
+  <div id="question">Festus, do you love me?</div>
+
+  <div class="btn-row" id="btnRow">
+    <button class="btn btn-yes" onclick="answer('yes')">YES 💖</button>
+    <button class="btn btn-maybe" onclick="answer('maybe')">MAYBE 🤔</button>
+    <button class="btn btn-no" id="noBtn">NO 😅</button>
+  </div>
+
+  <div class="text-section" id="textSection">
+    <textarea class="fancy-input" id="userMessage" placeholder="Write your answer here..."></textarea>
+    <button class="send-btn" onclick="sendMessage()">Send my answer 💌</button>
+  </div>
+
+  <div id="response"></div>
+  <div id="answerLog"></div>
+</div>
+
+<div id="finalScreen">
+  <div class="final-title">💛 Thank You, My Love</div>
+  <div class="final-subtitle">Here are all your answers 💖</div>
+  <div class="summary-box">
+    <div class="summary-title">💌 Festus's Answers</div>
+    <div id="summaryList"></div>
+  </div>
+  <div class="sending-msg" id="sendingMsg">📧 Sending answers to her email...</div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  { text: "Festus, do you love me?", type: "buttons" },
+  { text: "Would you choose me over everyone?", type: "buttons" },
+  { text: "Will you stay with me forever?", type: "buttons" },
+  { text: "Am I your favorite person?", type: "buttons" },
+  { text: "Is your heart mine?", type: "buttons" },
+  { text: "What do you dislike about me?", type: "text" },
+  { text: "What do you love most about me?", type: "text" },
+  { text: "Anything you want to add, baby? 🥺", type: "text" },
+];
+
+const yesResponses = ["My heart just exploded! 💥","I knew it! 🌹","You make me so happy! ✨","Together forever then! 💛","All mine! 🥰"];
+
+let current = 0;
+const answers = [];
+
+const noBtn = document.getElementById("noBtn");
+const responseEl = document.getElementById("response");
+const questionEl = document.getElementById("question");
+const btnRow = document.getElementById("btnRow");
+const textSection = document.getElementById("textSection");
+const stepCounter = document.getElementById("stepCounter");
+const progressBar = document.getElementById("progressBar");
+const answerLog = document.getElementById("answerLog");
+
+// Cursor
+const cursor = document.getElementById("cursor");
+const cursorDot = document.getElementById("cursor-dot");
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+  cursorDot.style.left = e.clientX + "px";
+  cursorDot.style.top = e.clientY + "px";
+});
+
+document.addEventListener("click", e => {
+  const r = document.createElement("div");
+  r.className = "ripple";
+  r.style.left = e.clientX + "px";
+  r.style.top = e.clientY + "px";
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+});
+
+// Stars
+const starsEl = document.getElementById("stars");
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${Math.random()*4+2}s;--op:${Math.random()*0.8+0.2};animation-delay:${Math.random()*4}s;`;
+  starsEl.appendChild(s);
+}
+
+// Petals
+const petalEmojis = ['🌸','🌺','💮','✿'];
+for (let i = 0; i < 12; i++) {
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.cssText = `left:${Math.random()*100}%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*10}s;font-size:${Math.random()*0.8+0.7}rem;`;
+  document.body.appendChild(p);
+}
+
+// No button runs away
+noBtn.style.position = "fixed";
+noBtn.style.zIndex = "100";
+function placeNoBtn() {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+placeNoBtn();
+noBtn.addEventListener("mouseover", placeNoBtn);
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); placeNoBtn(); });
+
+function answer(choice) {
+  if (choice === "yes") {
+    const msg = yesResponses[Math.min(current, yesResponses.length-1)];
+    burst(30, "💖", "✨", "🌸");
+    saveAnswer(questions[current].text, "Yes 💖");
+    showResponse(msg);
+    setTimeout(nextQuestion, 1800);
+  } else if (choice === "maybe") {
+    shakeCard();
+    showResponse("Think a little harder... 🤔");
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const val = input.value.trim();
+  if (!val) return;
+  saveAnswer(questions[current].text, val);
+  showResponse("Received with love 💌");
+  input.value = "";
+  setTimeout(nextQuestion, 1800);
+}
+
+function saveAnswer(question, ans) {
+  answers.push({ question, answer: ans });
+  const item = document.createElement("div");
+  item.className = "log-item";
+  item.textContent = `"${ans}"`;
+  answerLog.appendChild(item);
+  answerLog.scrollTop = answerLog.scrollHeight;
+}
+
+function nextQuestion() {
+  current++;
+  updateProgress();
+  if (current >= questions.length) { showFinal(); return; }
+
+  questionEl.classList.add("fade-out");
+  setTimeout(() => {
+    questionEl.textContent = questions[current].text;
+    questionEl.classList.remove("fade-out");
+    stepCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+    responseEl.textContent = "";
+    const isText = questions[current].type === "text";
+    btnRow.style.display = isText ? "none" : "flex";
+    textSection.classList.toggle("active", isText);
+  }, 400);
+}
+
+function updateProgress() {
+  progressBar.style.width = ((current / questions.length) * 100) + "%";
+}
+
+function showResponse(msg) {
+  responseEl.style.opacity = 0;
+  setTimeout(() => { responseEl.textContent = msg; responseEl.style.opacity = 1; }, 200);
+}
+
+function shakeCard() {
+  const card = document.querySelector(".card");
+  card.style.transform = "translateX(-6px)";
+  setTimeout(() => card.style.transform = "translateX(6px)", 80);
+  setTimeout(() => card.style.transform = "translateX(-4px)", 160);
+  setTimeout(() => card.style.transform = "translateX(4px)", 240);
+  setTimeout(() => card.style.transform = "translateX(0)", 320);
+}
+
+function burst(n, ...emojis) {
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("div");
+    el.className = "burst-heart";
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = Math.random() * 360;
+    const dist = Math.random() * 200 + 80;
+    el.style.cssText = `left:${Math.random()*window.innerWidth}px;top:${Math.random()*window.innerHeight}px;--tx:${Math.cos(angle*Math.PI/180)*dist}px;--ty:${Math.sin(angle*Math.PI/180)*dist-100}px;--rot:${Math.random()*720-360}deg;--dur:${Math.random()*1.2+0.8}s;font-size:${Math.random()*1.5+1}rem;`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+}
+
+function showFinal() {
+  progressBar.style.width = "100%";
+  document.getElementById("mainSection").style.display = "none";
+  const final = document.getElementById("finalScreen");
+  final.classList.add("show");
+
+  // Build summary on screen
+  const summaryList = document.getElementById("summaryList");
+  answers.forEach(a => {
+    const item = document.createElement("div");
+    item.className = "summary-item";
+    item.innerHTML = `<div class="summary-q">${a.question}</div><div class="summary-a">${a.answer}</div>`;
+    summaryList.appendChild(item);
+  });
+
+  burst(60, "💖", "✨", "🌸", "💛", "💝");
+  setTimeout(() => burst(40, "💖", "✨", "💮"), 800);
+
+  sendToEmail();
+}
+
+async function sendToEmail() {
+  const sendingMsg = document.getElementById("sendingMsg");
+  let message = "💖 Festus answered your love questions! 💖\n\n";
+  answers.forEach(a => { message += `Q: ${a.question}\nA: ${a.answer}\n\n`; });
+
+  try {
+    const res = await fetch("https://formspree.io/f/xnnqgwkb", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "hajiafirdaws40@gmail.com", subject: "💖 Festus answered your love questions!", message })
+    });
+    if (res.ok) {
+      sendingMsg.textContent = "✅ Answers sent to your email! 💌";
+      sendingMsg.style.color = "#00ff88";
+    } else {
+      sendingMsg.textContent = "⚠️ Couldn't send email. Ask Festus to screenshot it!";
+    }
+  } catch {
+    sendingMsg.textContent = "⚠️ Couldn't send email. Ask Festus to screenshot it!";
+  }
+}
+
+document.getElementById("userMessage").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+</script>
+
+</body>
+</html>
